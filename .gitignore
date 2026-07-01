@@ -168,3 +168,7 @@ offline_open_loop_eval_plots/
 # Generic model/data folders
 /models
 /data
+
+# SimToolReal fork: local run checkpoints + downloaded pretrained encoder weights (not source)
+/checkpoints/
+gr00t/model/pretrained/*.pth

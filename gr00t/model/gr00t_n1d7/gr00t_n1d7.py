@@ -493,6 +493,16 @@ def get_backbone_cls(config: Gr00tN1d7Config):
         from gr00t.model.modules.qwen3_backbone import Qwen3Backbone
 
         return Qwen3Backbone
+    elif "dinov3" in config.model_name or getattr(config, "backbone_model_type", "") == "dinov3":
+        # Image-only specialist: a small DINOv3 ViT replaces the VLM (no language stream).
+        from gr00t.model.modules.dinov3_backbone import DinoV3Backbone
+
+        return DinoV3Backbone
+    elif "keypoint" in config.model_name or getattr(config, "backbone_model_type", "") == "keypoint":
+        # State-based specialist: object-centric keypoints (tool + screw) replace the image.
+        from gr00t.model.modules.keypoint_backbone import KeypointBackbone
+
+        return KeypointBackbone
     else:
         raise ValueError(f"Unsupported model name: {config.model_name}")
 
